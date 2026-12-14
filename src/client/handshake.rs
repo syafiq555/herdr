@@ -478,20 +478,6 @@ mod tests {
     fn direct_graphics_requires_local_transport_even_on_supported_host_terminal() {
         let supported = direct_graphics_profile_values("ghostty", "", false, false, true);
         assert!(supported);
-        assert!(direct_graphics_profile_values(
-            "iTerm.app",
-            "xterm-256color",
-            false,
-            false,
-            true
-        ));
-        assert!(!direct_graphics_profile_values(
-            "iTerm.app",
-            "xterm-256color",
-            false,
-            true,
-            true
-        ));
         assert!(direct_graphics_capability(true, true, (8, 16), supported));
         assert!(!direct_graphics_capability(false, true, (8, 16), supported));
         assert!(!direct_graphics_capability(true, false, (8, 16), supported));

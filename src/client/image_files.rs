@@ -78,7 +78,10 @@ fn environment_allows() -> bool {
 fn allowed(stdin_tty: bool, stdout_tty: bool, env: impl Fn(&str) -> Option<OsString>) -> bool {
     stdin_tty
         && stdout_tty
-        && env("TERM_PROGRAM").as_deref() == Some(std::ffi::OsStr::new("ghostty"))
+        && matches!(
+            env("TERM_PROGRAM").as_deref().and_then(|value| value.to_str()),
+            Some("ghostty" | "iTerm.app")
+        )
         && [
             "SSH_CONNECTION",
             "SSH_TTY",
@@ -106,6 +109,11 @@ mod tests {
             _ => None,
         };
         assert!(allowed(true, true, base));
+        assert!(allowed(true, true, |key| if key == "TERM_PROGRAM" {
+            Some(OsString::from("iTerm.app"))
+        } else {
+            base(key)
+        }));
         assert!(!allowed(false, true, base));
         assert!(!allowed(true, false, base));
         for key in [
