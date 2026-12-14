@@ -3,7 +3,7 @@
 //! A returned path is published: it must stay readable until the terminal unlinks
 //! it, or the client shuts down. Never use `cleanup` to cancel a frame. This ledger
 //! does not encode pixels or accept paths from a server. A silent raw-file query
-//! gates conversion for the local Ghostty allowlist; an explicit kill switch
+//! gates conversion for the local Ghostty and iTerm2 allowlist; an explicit kill switch
 //! always wins. Local writes alone do not prove support. Non-consumption disables
 //! new files for this client, without deleting files the terminal may still open.
 
@@ -32,7 +32,7 @@ impl FileTransport {
 
     /// Once per client, return a private 1x1 RGBA query payload. The output
     /// boundary must emit this as `a=q,t=t,f=32,s=1,v=1,q=2` before inline image
-    /// output. No real upload is converted until Ghostty consumes this file.
+    /// output. No real upload is converted until the terminal consumes this file.
     pub(crate) fn probe(&mut self) -> Option<PathBuf> {
         #[cfg(unix)]
         {

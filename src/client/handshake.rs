@@ -63,7 +63,6 @@ pub(super) fn direct_graphics_profile_values(
 ) -> bool {
     let supported = term_program.eq_ignore_ascii_case("ghostty")
         || term_program.eq_ignore_ascii_case("wezterm")
-        || term_program.eq_ignore_ascii_case("iTerm.app")
         || matches!(term, "xterm-ghostty" | "xterm-kitty" | "xterm-wezterm")
         || kitty_window;
     supported && !blocked_transport && terminals

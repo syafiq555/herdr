@@ -135,7 +135,7 @@ fn direct_graphics_profile_is_narrow_and_transport_safe() {
     for (program, term, kitty, expected) in [
         ("ghostty", "", false, true),
         ("WezTerm", "", false, true),
-        ("iTerm.app", "xterm-256color", false, true),
+        ("iTerm.app", "xterm-256color", false, false),
         ("", "xterm-kitty", false, true),
         ("", "xterm-256color", true, true),
         ("", "xterm-256color", false, false),
